@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Menu – Lamîra Café & Bistro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore the brunch, lunch, coffee and dessert menu at Lamîra in Petts Wood." />
+  <style>
+    :root {
+      --beige: #F7EFE7;
+      --charcoal: #1A1A1A;
+      --sage: #8FAF94;
+      --white: #FFFFFF;
+      --gold: #D9B974;
+      --font-serif: "Playfair Display", "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--beige); color: var(--charcoal); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 239, 231, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+    }
+    .logo span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      display: block;
+      letter-spacing: 0.2em;
+      color: rgba(0,0,0,0.6);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+    }
+    .nav-links a:hover {
+      background: rgba(0,0,0,0.04);
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: rgba(0,0,0,0.7);
+      margin-bottom: 1.5rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      margin-bottom: 2rem;
+    }
+    .badge-row span {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.06);
+    }
+    .menu-section {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed rgba(0,0,0,0.1);
+    }
+    .menu-section:last-of-type {
+      border-bottom: none;
+    }
+    .menu-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+    .menu-section p {
+      font-size: 0.9rem;
+      color: rgba(0,0,0,0.7);
+      margin-bottom: 1rem;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem 2rem;
+    }
+    .menu-item {
+      background: rgba(255,255,255,0.9);
+      border-radius: 1.1rem;
+      padding: 0.9rem 1rem;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.05);
+      font-size: 0.88rem;
+    }
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.2rem;
+    }
+    .menu-item-title {
+      font-weight: 600;
+    }
+    .menu-item-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #f2e6d8;
+      white-space: nowrap;
+    }
+    .menu-item-desc {
+      font-size: 0.85rem;
+      color: rgba(0,0,0,0.75);
+    }
+    .menu-note {
+      font-size: 0.8rem;
+      color: rgba(0,0,0,0.65);
+      margin-top: 0.6rem;
+    }
+    footer {
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding: 1.5rem 1.25rem 2rem;
+      font-size: 0.8rem;
+      color: rgba(0,0,0,0.65);
+    }
+    footer .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .menu-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">
+        Lamîra
+        <span>Café & Bistro · Petts Wood</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Visit Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Our Menu</h1>
+    <p class="subtitle">
+      Brunch favourites, comforting lunch plates, specialty coffee and something sweet to finish.
+    </p>
+    <div class="badge-row">
+      <span>Vegan options available</span>
+      <span>Ask about allergens</span>
+      <span>Sample menu – subject to change</span>
+    </div>
+
+    <section class="menu-section" id="brunch">
+      <h2>Brunch & Breakfast</h2>
+      <p>Served until early afternoon – perfect with a coffee, juice or mimosa.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Classic English Breakfast</div>
+          </div>
+          <p class="menu-item-desc">
+            Sausages, bacon, eggs, mushrooms, baked beans and toast.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">American Pancake Stack</div>
+            <div class="menu-item-tag">Popular</div>
+          </div>
+          <p class="menu-item-desc">
+            Fluffy pancakes served with maple syrup and fresh berries.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Vegan Breakfast</div>
+            <div class="menu-item-tag">Vegan</div>
+          </div>
+          <p class="menu-item-desc">
+            Plant-based sausages, avocado, mushrooms, spinach, baked beans and toast.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Greek-Style Shakshuka</div>
+          </div>
+          <p class="menu-item-desc">
+            Eggs baked in a rich tomato and pepper sauce with feta and toasted bread.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Avocado & Poached Eggs on Sourdough</div>
+          </div>
+          <p class="menu-item-desc">
+            Creamy smashed avocado on toasted sourdough with poached eggs, lemon and chilli flakes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu-section" id="lunch">
+      <h2>Lunch Plates</h2>
+      <p>Comforting dishes and lighter bites for a relaxed lunch or early dinner.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Homemade Beef Burger</div>
+          </div>
+          <p class="menu-item-desc">
+            House burger in a brioche bun with lettuce, tomato, sauces and fries.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Salmon Risotto</div>
+          </div>
+          <p class="menu-item-desc">
+            Creamy arborio rice with smoked salmon, herbs and lemon.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Halloumi & Roasted Veg Wrap</div>
+            <div class="menu-item-tag">Vegetarian</div>
+          </div>
+          <p class="menu-item-desc">
+            Grilled halloumi, roasted vegetables and salad with sweet chilli sauce, served with fries or salad.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Sunday Roast</div>
+          </div>
+          <p class="menu-item-desc">
+            Traditional roast with meat of the day, Yorkshire pudding, vegetables and gravy. (Selected days only.)
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu-section" id="coffee">
+      <h2>Coffees & Hot Drinks</h2>
+      <p>Made with care – plant-based milks available on request.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Espresso / Macchiato</div>
+          </div>
+          <p class="menu-item-desc">
+            A short, intense shot of coffee – simple and classic.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Latte / Cappuccino / Flat White</div>
+            <div class="menu-item-tag">Oat, soy & more</div>
+          </div>
+          <p class="menu-item-desc">
+            Espresso with steamed milk, available with a range of dairy-free options.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Hot Chocolate</div>
+          </div>
+          <p class="menu-item-desc">
+            Rich, smooth hot chocolate with optional whipped cream.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Tea Selection</div>
+          </div>
+          <p class="menu-item-desc">
+            English breakfast, Earl Grey and herbal infusions.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Turkish-Style Coffee</div>
+          </div>
+          <p class="menu-item-desc">
+            Strong, aromatic coffee served in traditional style. (Subject to availability.)
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu-section" id="cold">
+      <h2>Smoothies & Refreshers</h2>
+      <p>Fresh and fruity options for when you want something chilled.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Mixed Berry Smoothie</div>
+          </div>
+          <p class="menu-item-desc">
+            Blend of berries with yoghurt or plant-based milk.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Mango & Passionfruit Smoothie</div>
+          </div>
+          <p class="menu-item-desc">
+            Tropical blend with a bright, refreshing finish.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Fresh-Pressed Orange Juice</div>
+          </div>
+          <p class="menu-item-desc">
+            Freshly squeezed orange juice.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Iced Latte</div>
+          </div>
+          <p class="menu-item-desc">
+            Chilled coffee over ice with milk of your choice.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu-section" id="dessert">
+      <h2>Desserts & Pastries</h2>
+      <p>Ask our team about today’s sweet selection.</p>
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Croissant / Almond Croissant</div>
+          </div>
+          <p class="menu-item-desc">
+            Buttery, flaky pastries – perfect with a coffee.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Chocolate Brownie</div>
+          </div>
+          <p class="menu-item-desc">
+            Rich chocolate brownie, optionally served warm.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Cheesecake of the Day</div>
+          </div>
+          <p class="menu-item-desc">
+            Rotating flavours – ask the team for today’s choice.
+          </p>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-title">Vegan Chocolate Torte</div>
+            <div class="menu-item-tag">Vegan</div>
+          </div>
+          <p class="menu-item-desc">
+            Indulgent, rich chocolate torte made without dairy.
+          </p>
+        </article>
+      </div>
+      <p class="menu-note">
+        This is a sample menu and may change. Please speak to a member of the team about allergens and dietary requirements.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Lamîra · Café & Bistro · Petts Wood</span>
+      <span>Menu subject to seasonal changes.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

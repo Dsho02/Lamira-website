@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lamîra – Petts Wood Café & Brunch Spot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Lamîra is a modern café & brunch spot in Petts Wood serving brunch, lunch, artisan coffee and vegan-friendly options." />
+  <style>
+    :root {
+      --beige: #F7EFE7;
+      --charcoal: #1A1A1A;
+      --sage: #8FAF94;
+      --white: #FFFFFF;
+      --gold: #D9B974;
+      --font-serif: "Playfair Display", "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--beige);
+      color: var(--charcoal);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 239, 231, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    .logo span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      display: block;
+      letter-spacing: 0.2em;
+      color: rgba(0,0,0,0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(0,0,0,0.04);
+    }
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--charcoal);
+      color: var(--beige);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.22);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(0,0,0,0.25);
+      background: transparent;
+      color: var(--charcoal);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0,0,0,0.05);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding: 2.5rem 0 1.5rem;
+    }
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      color: rgba(0,0,0,0.6);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      max-width: 32rem;
+      color: rgba(0,0,0,0.8);
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: rgba(0,0,0,0.65);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+    }
+
+    .hero-card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      color: rgba(0,0,0,0.75);
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      padding: 0.4rem 0.65rem;
+      border-radius: 999px;
+      background: #f2e6d8;
+      text-align: center;
+    }
+
+    .hero-hours {
+      border-top: 1px dashed rgba(0,0,0,0.1);
+      padding-top: 0.9rem;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-hours strong {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.6);
+      margin-bottom: 0.25rem;
+    }
+
+    .section {
+      margin-top: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: rgba(0,0,0,0.7);
+      max-width: 26rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 1.2rem;
+      padding: 1rem;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+    }
+
+    .feature-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(0,0,0,0.6);
+      margin-bottom: 0.35rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-card ul {
+      padding-left: 1rem;
+      margin-top: 0.3rem;
+    }
+
+    .feature-card li {
+      margin-bottom: 0.15rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-row span {
+      background: rgba(0,0,0,0.05);
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .testimonial {
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+    }
+
+    .testimonial span {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: rgba(0,0,0,0.6);
+    }
+
+    .map-card {
+      background: var(--white);
+      border-radius: 1.2rem;
+      padding: 1rem;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    }
+
+    .map-placeholder {
+      height: 200px;
+      border-radius: 0.9rem;
+      background: repeating-linear-gradient(
+        45deg,
+        #f2e6d8,
+        #f2e6d8 12px,
+        #f8f0e5 12px,
+        #f8f0e5 24px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: rgba(0,0,0,0.55);
+      margin-top: 0.7rem;
+    }
+
+    .hours-table {
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.15rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding: 1.5rem 1.25rem 2rem;
+      font-size: 0.8rem;
+      color: rgba(0,0,0,0.65);
+    }
+
+    footer .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .hero-card {
+        order: -1;
+      }
+      .features-grid,
+      .testimonials,
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">
+        Lamîra
+        <span>Café & Bistro · Petts Wood</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Visit Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">Petts Wood · Café & Brunch</div>
+        <h1>Welcome to Lamîra – Petts Wood’s Modern Café & Brunch Spot</h1>
+        <p>
+          Lamîra is a cosy, modern café & bistro in the heart of Petts Wood, serving fresh brunch, seasonal lunch plates, artisan coffee and vegan-friendly options in a warm, stylish space.
+        </p>
+        <div class="hero-cta">
+          <a href="menu.html" class="btn-primary">View Menu</a>
+          <a href="contact.html" class="btn-outline">Book a Table</a>
+        </div>
+        <div class="hero-meta">
+          <span>Fresh ingredients · Seasonal dishes · Warm atmosphere</span>
+          <span>Independent · Local · Vegan-friendly options</span>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>Brunch. Coffee. Good Vibes.</h2>
+        <p class="hero-tagline">
+          From fluffy pancakes and shakshuka to specialty coffees and cakes, Lamîra is made for slow mornings, catch-ups and date-night dinners.
+        </p>
+        <div class="hero-highlights">
+          <div class="pill">Fresh brunch</div>
+          <div class="pill">Artisan coffee</div>
+          <div class="pill">Vegan-friendly</div>
+        </div>
+        <div class="hero-hours">
+          <strong>Find us</strong>
+          5 Station Square, Petts Wood, BR5 1LY<br />
+          <strong>Today’s hours</strong>
+          8:00 – 17:00 (example hours)
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Why people love Lamîra</h2>
+          <p class="section-sub">
+            A neighbourhood gem for brunch, coffee and relaxed evenings, with a menu that’s designed for sharing, catching up and celebrating.
+          </p>
+        </div>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-label">Brunch & Lunch</div>
+          <h3>Fresh, seasonal plates</h3>
+          <p>
+            Classic breakfasts, fluffy pancake stacks, vibrant salads and comforting lunch dishes – all made with care.
+          </p>
+          <ul>
+            <li>Classic English breakfast</li>
+            <li>Vegan breakfast options</li>
+            <li>Halloumi, wraps & burgers</li>
+          </ul>
+        </article>
+        <article class="feature-card">
+          <div class="feature-label">Coffee & Drinks</div>
+          <h3>Artisan coffee & more</h3>
+          <p>
+            Enjoy expertly made coffees, teas, smoothies and refreshing iced drinks with plant-based milk options.
+          </p>
+          <ul>
+            <li>Specialty espresso drinks</li>
+            <li>Herbal teas & hot chocolate</li>
+            <li>Fresh smoothies & iced lattes</li>
+          </ul>
+        </article>
+        <article class="feature-card">
+          <div class="feature-label">Atmosphere</div>
+          <h3>Warm, modern & welcoming</h3>
+          <p>
+            A bright, cosy interior, relaxed music and friendly service make Lamîra perfect for every occasion.
+          </p>
+          <ul>
+            <li>Catch-ups with friends</li>
+            <li>Weekend brunch dates</li>
+            <li>Family-friendly dining</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title">A neighbourhood café with a modern twist</h2>
+          <p class="section-sub">
+            Lamîra blends classic café comfort with contemporary brunch dishes, Mediterranean influences and a menu that welcomes everyone – including vegan and vegetarian guests.
+          </p>
+          <div class="pill-row">
+            <span>Independent</span>
+            <span>Fresh ingredients</span>
+            <span>Vegan options</span>
+            <span>Family-friendly</span>
+          </div>
+          <a href="about.html" class="btn-outline">Learn more about Lamîra</a>
+        </div>
+        <div>
+          <h3 style="font-size:1rem; margin-bottom:0.5rem;">What our guests say</h3>
+          <div class="testimonials">
+            <div class="testimonial">
+              “Lovely café with great brunch and really friendly staff. A proper local favourite.”
+              <span>– Guest review</span>
+            </div>
+            <div class="testimonial">
+              “Delicious food, generous portions and a relaxed, stylish space. Highly recommend.”
+              <span>– Guest review</span>
+            </div>
+            <div class="testimonial">
+              “Great coffee, vegan options and a warm welcome every time.”
+              <span>– Guest review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2">
+        <div class="map-card">
+          <h2 class="section-title" style="font-size:1.2rem;">Visit Lamîra</h2>
+          <p class="section-sub">
+            Find us just moments from Petts Wood station, perfect for a relaxed brunch, lunch or coffee on the go.
+          </p>
+          <div class="hours-table">
+            <div class="hours-row"><span>Monday – Friday</span><span>08:00 – 17:00</span></div>
+            <div class="hours-row"><span>Saturday</span><span>09:00 – 18:00</span></div>
+            <div class="hours-row"><span>Sunday</span><span>09:00 – 16:00</span></div>
+          </div>
+          <div class="map-placeholder">
+            Map embed placeholder – replace with Google Maps iframe
+          </div>
+        </div>
+        <div>
+          <h3 class="section-title" style="font-size:1.1rem;">Book a table or drop in</h3>
+          <p class="section-sub">
+            Walk-ins are always welcome. For larger groups or special occasions, get in touch to reserve a table.
+          </p>
+          <p style="font-size:0.9rem; margin:0.7rem 0;">
+            <strong>Address:</strong><br />
+            5 Station Square<br />
+            Petts Wood, Orpington<br />
+            BR5 1LY
+          </p>
+          <p style="font-size:0.9rem; margin-bottom:0.8rem;">
+            <strong>Contact:</strong><br />
+            Phone: <em>Phone number here</em><br />
+            Email: <em>info@lamira-example.co.uk</em>
+          </p>
+          <a href="contact.html" class="btn-primary">Contact & booking</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Lamîra · Café & Bistro · Petts Wood</span>
+      <span>Designed for a modern, cosy brunch experience.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
